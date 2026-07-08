@@ -1,0 +1,678 @@
+/* =========================================================
+   Véia da Copa — design tokens
+   ========================================================= */
+:root {
+  --verde-escuro: #06231a;
+  --verde-painel: #0d3a28;
+  --verde-linha: #14512f;
+  --verde-grama: #22c55e;
+  --verde-grama-escuro: #189449;
+  --dourado: #f2b807;
+  --dourado-suave: #ffd966;
+  --branco: #f6f7f2;
+  --texto-suave: #b9c9be;
+  --vermelho: #ef5a5a;
+  --sombra: rgba(3, 15, 10, 0.45);
+
+  --fonte-display: "Bebas Neue", "Arial Narrow", sans-serif;
+  --fonte-corpo: "Poppins", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--verde-escuro);
+  color: var(--branco);
+  font-family: var(--fonte-corpo);
+  display: flex;
+  justify-content: center;
+}
+
+#root {
+  width: 100%;
+  max-width: 520px;
+}
+
+h1, h2, h3 {
+  font-family: var(--fonte-display);
+  letter-spacing: 0.03em;
+  margin: 0;
+}
+
+p {
+  color: var(--texto-suave);
+  margin: 0;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: var(--verde-grama);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* =========================================================
+   Estrutura geral (shell)
+   ========================================================= */
+.app-shell {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+}
+
+.campo-textura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(
+      115deg,
+      var(--verde-escuro) 0px,
+      var(--verde-escuro) 60px,
+      #082a1f 60px,
+      #082a1f 120px
+    );
+}
+
+.app-header {
+  width: 100%;
+  max-width: 460px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.app-header-logo {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+}
+
+.app-eyebrow {
+  font-family: var(--fonte-corpo);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin: 0 0 2px;
+}
+
+.app-titulo {
+  font-size: 1.7rem;
+  color: var(--branco);
+}
+
+.app-card {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  background: var(--verde-painel);
+  border: 1px solid var(--verde-linha);
+  border-radius: 20px;
+  padding: 32px 28px;
+  box-shadow: 0 24px 48px var(--sombra);
+  overflow: hidden;
+}
+
+/* cantinho de escanteio — assinatura visual */
+.app-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 46px;
+  height: 46px;
+  border-top: 3px solid var(--dourado);
+  border-left: 3px solid var(--dourado);
+  border-top-left-radius: 20px;
+  opacity: 0.9;
+}
+
+.app-footer {
+  margin-top: 20px;
+}
+
+.app-footer p {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave);
+  opacity: 0.7;
+}
+
+/* =========================================================
+   Tela inicial
+   ========================================================= */
+.tela-inicio {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.logo-inicio {
+  width: 64%;
+  max-width: 220px;
+  margin-bottom: 8px;
+}
+
+.subtitulo-inicio {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+  margin-bottom: 28px;
+}
+
+.menu-inicial {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* =========================================================
+   Botões
+   ========================================================= */
+button {
+  font-family: var(--fonte-corpo);
+  cursor: pointer;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--dourado-suave);
+  outline-offset: 2px;
+}
+
+.btn-primario, .btn-secundario, .btn-texto {
+  width: 100%;
+  padding: 14px 18px;
+}
+
+.btn-primario {
+  background: linear-gradient(180deg, var(--verde-grama), var(--verde-grama-escuro));
+  color: #062915;
+}
+
+.btn-primario:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.btn-primario:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.btn-secundario {
+  background: transparent;
+  color: var(--branco);
+  border: 1.5px solid var(--verde-linha);
+}
+
+.btn-secundario:hover {
+  border-color: var(--verde-grama);
+}
+
+.btn-texto {
+  background: transparent;
+  color: var(--texto-suave);
+  font-weight: 500;
+  padding: 10px 12px;
+}
+
+.btn-texto:hover {
+  color: var(--branco);
+}
+
+.acoes_formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* =========================================================
+   Formulários e campos
+   ========================================================= */
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+}
+
+.campo span {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+
+input, select {
+  background-color: rgba(0, 0, 0, 0.2);
+  border: 1.5px solid var(--verde-linha);
+  color: var(--branco);
+  border-radius: 10px;
+  height: 44px;
+  width: 100%;
+  padding: 0 14px;
+  font-size: 0.95rem;
+  font-family: var(--fonte-corpo);
+  transition: border-color 0.15s ease;
+}
+
+input::placeholder {
+  color: #7f9587;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--verde-grama);
+}
+
+select:disabled {
+  opacity: 0.7;
+}
+
+.dica {
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+.carregando {
+  text-align: center;
+  padding: 24px 0;
+}
+
+/* =========================================================
+   Jogadores / Times
+   ========================================================= */
+.modo_jogo {
+  display: flex;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.modo_jogo button {
+  flex: 1;
+  background: transparent;
+  color: var(--texto-suave);
+  padding: 10px;
+}
+
+.modo_ativo {
+  background: var(--verde-grama) !important;
+  color: #062915 !important;
+}
+
+.container_flex {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-bottom: 4px;
+}
+
+.container_flex.fundo {
+  align-items: flex-start;
+}
+
+.flex {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.players {
+  width: 72px;
+}
+
+.bandeiras {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--verde-linha);
+  padding: 2px;
+}
+
+.nome_jogador_time {
+  font-size: 1.1rem;
+  color: var(--branco);
+}
+
+.versus {
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  color: var(--dourado);
+  align-self: center;
+  margin-top: 40px;
+}
+
+/* =========================================================
+   Jogo (tabuleiro)
+   ========================================================= */
+.tela-jogo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.placar_placar {
+  width: 100%;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid var(--verde-linha);
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.placar_rotulo {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dourado);
+  margin-bottom: 6px;
+}
+
+.placar_tempos, .placar_final {
+  font-family: var(--fonte-display);
+  font-size: 1.5rem;
+  letter-spacing: 0.02em;
+  color: var(--branco);
+  margin: 0;
+}
+
+.placar_tempos span, .placar_final span {
+  color: var(--dourado);
+  font-variant-numeric: tabular-nums;
+  padding: 0 2px;
+}
+
+.vez_de {
+  font-size: 0.95rem;
+  color: var(--texto-suave);
+}
+
+.vez_de strong {
+  color: var(--branco);
+}
+
+.container_jogo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  width: 260px;
+  height: 260px;
+}
+
+.casa_jogo {
+  width: 100%;
+  height: 100%;
+  background-color: rgba(246, 247, 242, 0.06);
+  border: 2px solid var(--verde-linha);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.casa_jogo:hover:not(:disabled) {
+  border-color: var(--verde-grama);
+  background-color: rgba(34, 197, 94, 0.12);
+}
+
+.casa_jogo:disabled {
+  cursor: default;
+}
+
+.marcador {
+  width: 100%;
+  border-radius: 6px;
+  animation: aparece 0.2s ease-out;
+}
+
+@keyframes aparece {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.resultado_tempo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+.resultado_tempo h2 {
+  font-size: 1.3rem;
+  color: var(--branco);
+}
+
+.buttonVoltar {
+  margin-top: 4px;
+}
+
+/* =========================================================
+   Resultado final
+   ========================================================= */
+.tela-resultado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.titulo_campeao {
+  font-size: 1.9rem;
+  color: var(--dourado);
+}
+
+.bandeira-campea {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: 3px solid var(--dourado);
+  object-fit: cover;
+  margin: 6px 0 4px;
+  animation: gira 0.7s ease-out;
+}
+
+@keyframes gira {
+  from { transform: rotate(-20deg) scale(0.5); opacity: 0; }
+  to { transform: rotate(0deg) scale(1); opacity: 1; }
+}
+
+.botoes_final {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+}
+
+/* =========================================================
+   Minha conta
+   ========================================================= */
+.tela-conta {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.conta_perfil {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.conta_avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--verde-grama);
+  color: #062915;
+  font-family: var(--fonte-display);
+  font-size: 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.conta_nome {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--branco);
+}
+
+.conta_email {
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.conta_container {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--verde-linha);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.conta_stat {
+  flex: 1;
+  text-align: center;
+  padding: 14px 6px;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+  border-right: 1px solid var(--verde-linha);
+}
+
+.conta_stat:last-child {
+  border-right: none;
+}
+
+.conta_stat span {
+  display: block;
+  font-family: var(--fonte-display);
+  font-size: 1.6rem;
+  color: var(--dourado);
+}
+
+.historico_titulo {
+  font-size: 0.95rem;
+  color: var(--branco);
+  letter-spacing: 0.02em;
+}
+
+.historico_lista {
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.historico_item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 10px 4px;
+  border-bottom: 1px solid var(--verde-linha);
+  color: var(--texto-suave);
+}
+
+.historico_item:last-child {
+  border-bottom: none;
+}
+
+.historico_placar {
+  font-variant-numeric: tabular-nums;
+  color: var(--branco);
+}
+
+.resultado_vitoria { color: var(--verde-grama); font-weight: 600; }
+.resultado_derrota { color: var(--vermelho); font-weight: 600; }
+.resultado_empate { color: var(--dourado); font-weight: 600; }
+
+/* =========================================================
+   Responsivo
+   ========================================================= */
+@media (max-width: 420px) {
+  .app-card {
+    padding: 26px 18px;
+  }
+
+  .container_jogo {
+    width: 100%;
+    max-width: 260px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .bandeiras {
+    width: 56px;
+    height: 56px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container_flex {
+    flex-direction: column;
+  }
+
+  .versus {
+    margin-top: 0;
+  }
+}
